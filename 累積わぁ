@@ -5,4 +5,5 @@ static long[] prefixsum(long[] a) {//配列aから、長さa+1の累積配列pre
         pre[i + 1] = pre[i] + a[i];
     }
     return pre;
-}//は？
+}
+//こんくらい見なくてもかけるせいで使わない
