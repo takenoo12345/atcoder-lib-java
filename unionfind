@@ -1,18 +1,24 @@
- static class UnionFind {
+// 使い方
+// UnionFind uf = new UnionFind(n);  // n個の要素（0〜n-1）を作る
+// uf.union(a, b);  // aとbをつなげる
+// uf.same(a, b);   // aとbが同じグループならtrue
+// uf.find(x);      // xのグループの代表（根）を返す
+// グループの数は、find(i) が i 自身と等しい i の個数で数えられる
+static class UnionFind {
     int[] parent, size;
 
     UnionFind(int n) {
         parent = new int[n];
         size = new int[n];
         for (int i = 0; i < n; i++) {
-            parent[i] = i;   
+            parent[i] = i;
             size[i] = 1;
         }
     }
 
     int find(int x) {
         if (parent[x] == x) return x;
-        return parent[x] = find(parent[x]);  
+        return parent[x] = find(parent[x]);
     }
 
     void union(int x, int y) {
