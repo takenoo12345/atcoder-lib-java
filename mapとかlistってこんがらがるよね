@@ -4,4 +4,8 @@ TreeSet	重複なし＋ソート順、最小・最大が要る	Set<Integer> set 
 Map (HashMap)	キー→値の対応、頻度カウント、座標圧縮	Map<Integer, Integer> map = new HashMap<>();	map.put(k, v) map.get(k) map.getOrDefault(k, 0) map.containsKey(k)
 TreeMap	キーをソート順に並べたい Map	Map<Integer, Integer> map = new TreeMap<>();	HashMap と同じ、キーがソート順で回せる
 
-map.put(x, map.getOrDefault(x, 0) + 1) 個数カウント
+map.put(x, map.getOrDefault(x, 0) + 1) //個数カウント
+
+List<Map.Entry<Integer, Integer>> list = new ArrayList<>(map.entrySet());
+list.sort((a, b) -> Integer.compare(a.getValue(), b.getValue()));
+//valueが小さい順にhashmapをソート
