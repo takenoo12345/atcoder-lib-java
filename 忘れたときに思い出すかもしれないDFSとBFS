@@ -1,0 +1,32 @@
+// 入力：n（頂点数）, g（隣接リスト）, s（始点）
+// 出力：dist[v] = sからvへの最短距離（辺の数）。-1は到達不可
+int[] dist = new int[n];
+Arrays.fill(dist, -1);
+Queue<Integer> q = new ArrayDeque<>();
+q.add(s);
+dist[s] = 0;
+while (!q.isEmpty()) {
+    int v = q.poll();
+    for (int to : g[v]) {
+        if (dist[to] == -1) {
+            dist[to] = dist[v] + 1;
+            q.add(to);
+        }
+    }
+}
+
+///////////////////////////////////////////////////////////////
+
+// 入力：n（列の長さ）, r[pos]（位置posの上限。要素は1..r[pos]）
+// 出力：すべての列を列挙する。pos==nの時点でseqが1つの完成形になる
+static List<Integer> seq = new ArrayList<>();
+static void dfs(int pos) {
+    if (pos == n) {
+        return;
+    }
+    for (int v = 1; v <= r[pos]; v++) {
+        seq.add(v);
+        dfs(pos + 1);
+        seq.remove(seq.size() - 1);
+    }
+}
