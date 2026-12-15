@@ -10,20 +10,34 @@ int n = sc.nextInt();
     }
 // 入力：n（頂点数）, g（隣接リスト）, s（始点）
 // 出力：dist[v] = sからvへの最短距離（辺の数）。-1は到達不可
-int[] dist = new int[n];
-Arrays.fill(dist, -1);
-Queue<Integer> q = new ArrayDeque<>();
-q.add(s);
-dist[s] = 0;
-while (!q.isEmpty()) {
-    int v = q.poll();
-    for (int to : g[v]) {
-        if (dist[to] == -1) {
-            dist[to] = dist[v] + 1;
-            q.add(to);
+import java.util.*;
+
+// BFS（最短距離・到達可能性）
+// 入力：g（隣接リスト）, s（始点）
+// 出力：dist[v] = sからvへの最短距離（辺の数）。-1は到達不可
+// 到達できる頂点の数だけ欲しいときは、dist[v] != -1 の個数を数える
+public class Bfs {
+
+    static int[] bfs(List<List<Integer>> g, int s) {
+        int n = g.size();
+        int[] dist = new int[n];
+        Arrays.fill(dist, -1);
+        Queue<Integer> q = new ArrayDeque<>();
+        q.add(s);
+        dist[s] = 0;
+        while (!q.isEmpty()) {
+            int v = q.poll();
+            for (int to : g.get(v)) {
+                if (dist[to] == -1) {
+                    dist[to] = dist[v] + 1;
+                    q.add(to);
+                }
+            }
         }
+        return dist;
     }
 }
+
 
 ///////////////////////////////////////////////////////////////
 
