@@ -1,3 +1,13 @@
+int n = sc.nextInt();
+        int m = sc.nextInt();
+        List<List<Integer>> g = new ArrayList<>();
+        for (int i = 0; i < n; i++) g.add(new ArrayList<>());
+        for (int i = 0; i < m; i++) {
+            int a = sc.nextInt() - 1;
+            int b = sc.nextInt() - 1;
+            g.get(a).add(b);   // a to b とlistに
+        }
+    }
 // 入力：n（頂点数）, g（隣接リスト）, s（始点）
 // 出力：dist[v] = sからvへの最短距離（辺の数）。-1は到達不可
 int[] dist = new int[n];
