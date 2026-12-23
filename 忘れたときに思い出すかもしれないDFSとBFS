@@ -54,3 +54,41 @@ static void dfs(int pos) {
         seq.remove(seq.size() - 1);
     }
 }
+static int[][] gridBfs(String[] grid, List<int[]> starts) {
+        int H = grid.length;
+        int W = grid[0].length();
+
+        int[][] dist = new int[H][W];
+        for (int i = 0; i < H; i++) {
+            Arrays.fill(dist[i], -1);
+        }
+
+        Queue<int[]> que = new ArrayDeque<>();
+        for (int[] s : starts) {
+            int r = s[0];
+            int c = s[1];
+            if (dist[r][c] == -1) {
+                dist[r][c] = 0;
+                que.add(new int[]{r, c});
+            }
+        }
+
+        int[] dr = {-1, 1, 0, 0};
+        int[] dc = {0, 0, -1, 1};
+        while (!que.isEmpty()) {
+            int[] cur = que.poll();
+            int r = cur[0];
+            int c = cur[1];
+            for (int d = 0; d < 4; d++) {
+                int nr = r + dr[d];
+                int nc = c + dc[d];
+                if (nr < 0 || nr >= H || nc < 0 || nc >= W) continue;
+                if (grid[nr].charAt(nc) == '#') continue;
+                if (dist[nr][nc] != -1) continue;
+                dist[nr][nc] = dist[r][c] + 1;
+                que.add(new int[]{nr, nc});
+            }
+        }
+        return dist;
+    }
+    ・・・・ますめBFSおお おお　おお
