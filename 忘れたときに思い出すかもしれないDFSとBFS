@@ -72,7 +72,7 @@ static int[][] gridBfs(String[] grid, List<int[]> starts) {
                 que.add(new int[]{r, c});
             }
         }
-
+じりきでこんなんかいていられないのでどんどんテンプレおwつかおう！
         int[] dr = {-1, 1, 0, 0};
         int[] dc = {0, 0, -1, 1};
         while (!que.isEmpty()) {
