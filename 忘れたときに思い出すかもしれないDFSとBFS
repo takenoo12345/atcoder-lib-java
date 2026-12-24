@@ -89,6 +89,49 @@ static int[][] gridBfs(String[] grid, List<int[]> starts) {
                 que.add(new int[]{nr, nc});
             }
         }
-        return dist;
+
+
+        ///////
+        import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int r = sc.nextInt();
+        int c = sc.nextInt();
+        int sy = sc.nextInt() - 1;
+        int sx = sc.nextInt() - 1;
+        int gy = sc.nextInt() - 1;
+        int gx = sc.nextInt() - 1;
+        String[] grid = new String[r];
+        for (int i = 0; i < r; i++) {
+            grid[i] = sc.next();
+        }
+        int[][] dist = new int[r][c];
+        for (int i = 0; i < r; i++) {
+            Arrays.fill(dist[i], -1);
+        }
+        Queue<int[]> que = new ArrayDeque<>();
+        dist[sy][sx] = 0;
+        que.add(new int[]{sy, sx});
+        int[] dy = {-1, 1, 0, 0};
+        int[] dx = {0, 0, -1, 1};
+        while (!que.isEmpty()) {
+            int[] now = que.poll();
+            int y = now[0];
+            int x = now[1];
+            for (int dir = 0; dir < 4; dir++) {
+                int ny = y + dy[dir];
+                int nx = x + dx[dir];
+                if (ny < 0 || ny >= r || nx < 0 || nx >= c) continue;
+                if (grid[ny].charAt(nx) == '#') continue;
+                if (dist[ny][nx] != -1) continue;
+                dist[ny][nx] = dist[y][x] + 1;
+                que.add(new int[]{ny, nx});
+            }
+        }
+        System.out.println(dist[gy][gx]);
     }
+}
+
     ・・・・ますめBFSおお おお　おお
