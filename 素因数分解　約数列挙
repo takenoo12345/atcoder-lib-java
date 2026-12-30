@@ -1,0 +1,29 @@
+//素因数分解
+static List<Long> divisors(long n) {
+    List<Long> res = new ArrayList<>();
+    for (long d = 1; d * d <= n; d++) {
+        if (n % d == 0) {
+            res.add(d);
+            if (d * d != n) {
+                res.add(n / d);
+            }
+        }
+    }
+    Collections.sort(res);
+    return res;
+}
+
+static Map<Long, Integer> primeFactorization(long n) {
+    Map<Long, Integer> res = new HashMap<>();
+    for (long p = 2; p * p <= n; p++) {
+        while (n % p == 0) {
+            res.put(p, res.getOrDefault(p, 0) + 1);
+            n /= p;
+        }
+    }
+    if (n > 1) {
+        res.put(n, 1);
+    }
+    return res;
+}
+divisors(12) => [1,2,3,4,6,12]  primeFactorization(12) => {2=2,3=1}
