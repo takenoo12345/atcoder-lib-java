@@ -1,10 +1,11 @@
+static long mod = 1000000007L  //998244353Lかもしれない
 static long modpow(long a, long e) {
         long res = 1;
         while (e > 0) {
             if ((e & 1) == 1) {
-                res = res * a % MOD;
+                res = res * a % mod;
             }
-            a = a * a % MOD;
+            a = a * a % mod;
             e >>= 1;
         }
         return res;
