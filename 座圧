@@ -1,0 +1,20 @@
+static int[] compress(long[] a) {
+    long[] b = a.clone();
+    Arrays.sort(b);
+    List<Long> vals = new ArrayList<>();
+    for (long v : b) {
+        if (vals.isEmpty() || vals.get(vals.size() - 1) != v) {
+            vals.add(v);
+        }
+    }
+    Map<Long, Integer> id = new HashMap<>();
+    for (int i = 0; i < vals.size(); i++) {
+        id.put(vals.get(i), i);
+    }
+    int[] res = new int[a.length];
+    for (int i = 0; i < a.length; i++) {
+        res[i] = id.get(a[i]);
+    }
+    return res;
+}
+a = [8,100,33,33] => res =[1,3,2,2]
