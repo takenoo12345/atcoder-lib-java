@@ -1,3 +1,17 @@
+下はどうでもよくて
+int[] dx = {1, -1, 0, 0};
+int[] dy = {0, 0, 1, -1};
+for (int d = 0; d < 4; d++) {
+    int nx = x + dx[d];
+    int ny = y + dy[d];
+}
+
+int[] dx = {1, 1, 1, 0, 0, -1, -1, -1};
+int[] dy = {1, 0, -1, 1, -1, 1, 0, -1};
+
+はああああ？　マス目きもすぎだろ！！！！
+
+
 int n = sc.nextInt();
         int m = sc.nextInt();
         List<List<Integer>> g = new ArrayList<>();
